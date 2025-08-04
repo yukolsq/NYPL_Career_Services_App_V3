@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYPL Career Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .nypl-red {
+            background-color: #D92D20;
+        }
+        .nypl-red-text {
+            color: #D92D20;
+        }
+        .page { display: none; }
+        .page.active { display: block; }
+        .bottom-nav-button:disabled { opacity: 0.5; cursor: not-allowed; }
+        .form-toggle-button {
+            border-bottom: 2px solid transparent;
+        }
+        .form-toggle-button.active {
+            border-bottom-color: #D92D20;
+            color: #D92D20;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s;
+        }
+        .fade-out {
+            animation: fadeOut 0.5s forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div id="app" class="max-w-md mx-auto bg-white shadow-lg h-screen flex flex-col">
+
+        <!-- Header -->
+        <header class="nypl-red text-white p-4 flex items-center justify-between shadow-md">
+            <div class="flex items-center flex-1 min-w-0">
+                <button id="back-arrow" class="hidden mr-2 p-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                    </svg>
+                </button>
+                <div id="header-title-container" class="flex items-center">
+                    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/2wBDAQMDAwQDBAgEBAgQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/wAARCAEgASADASIAAhEBAxEB/8QAHQAAAQQDAQEAAAAAAAAAAAAABgQFBwgBAgMJAf/EAEIQAAEDAwIDBgQFAgQDBgcAAAECAwQABREGEiExBxNBUWEiE3GBFDKRFSNCobHB0fAkM2Jy4RY0gpLxQ1Njc6Ky/8QAGwEAAQUBAQAAAAAAAAAAAAAAAAECAwQFBgf/xAAxEQACAgEEAQMCBAUFAAAAAAAAAQIDEQQSITEFQVETImFxFIGRofAUMkKxwdHh8SP/2gAMAwEAAhEDEQA/APu0pQCSScAUpQCSScAV4Xbtl7t+VfSgPbb3b8q+lAetKASSTgClKASSTgCvC7dtvdu/KvpQHt23d2/KvpQHrSgEkk4ApSgEkk4Arwu3bb3bvy/Wl27be7d+X60B60oBJJOAKUoBJJOAK8Lt229278v1pdu23u3fl+tAetKASSTgClKASSTgCvC7dtvdu/L9aXbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSl27be7d+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9AK6V4Xbtl7t+VfSgPalaSlQSoEk9... " 
+                     onerror="this.onerror=null; this.src='https://placehold.co/40x40/ffffff/d92d20?text=NYPL'"
+                     alt="NYPL Logo" class="h-10 mr-2">
+                    <h1 class="text-xl font-bold">Career Services</h1>
+                </div>
+            </div>
+            <div id="user-info" class="hidden text-sm whitespace-nowrap">
+                <span id="username-display"></span>
+                <button id="logout-button" class="ml-2 font-semibold underline">Logout</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-grow overflow-y-auto relative">
+            <!-- Global Confirmation Message -->
+            <div id="confirmation-message-bar" class="hidden absolute top-0 left-0 right-0 bg-green-500 text-white text-center p-2 z-10"></div>
+
+            <!-- Home Page (Login/Register) -->
+            <div id="home-page" class="page active p-6">
+                <div id="auth-section">
+                    <div class="flex justify-center border-b mb-6">
+                        <button id="show-register-btn" class="form-toggle-button active font-semibold py-2 px-6">Register</button>
+                        <button id="show-login-btn" class="form-toggle-button font-semibold py-2 px-6">Sign In</button>
+                    </div>
+
+                    <!-- Registration Form -->
+                    <div id="registration-form-container">
+                        <p class="text-gray-600 mb-4 text-center">Create an account to access all our services and events.</p>
+                        <form id="registration-form">
+                            <div class="mb-4">
+                                <label for="reg-username" class="block text-gray-700">Username</label>
+                                <input type="text" id="reg-username" class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-red-400" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="reg-email" class="block text-gray-700">Email</label>
+                                <input type="email" id="reg-email" class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-red-400" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="reg-password" class="block text-gray-700">Password</label>
+                                <input type="password" id="reg-password" class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-red-400" required>
+                            </div>
+                            <button type="submit" class="w-full nypl-red text-white py-2 rounded-md font-bold hover:bg-red-700 transition">Register</button>
+                        </form>
+                        <div id="verification-message" class="mt-4 text-center text-green-600 hidden"></div>
+                    </div>
+
+                    <!-- Login Form -->
+                    <div id="login-form-container" class="hidden">
+                         <p class="text-gray-600 mb-4 text-center">Sign in to your account.</p>
+                        <form id="login-form">
+                            <div class="mb-4">
+                                <label for="login-username" class="block text-gray-700">Username</label>
+                                <input type="text" id="login-username" class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-red-400" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="login-password" class="block text-gray-700">Password</label>
+                                <input type="password" id="login-password" class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-red-400" required>
+                            </div>
+                            <button type="submit" class="w-full nypl-red text-white py-2 rounded-md font-bold hover:bg-red-700 transition">Sign In</button>
+                        </form>
+                         <div id="login-error-message" class="mt-4 text-center text-red-600 hidden"></div>
+                    </div>
+                </div>
+
+                <!-- Main Menu Section (shown when logged in) -->
+                <div id="main-menu-section" class="hidden">
+                    <h2 class="text-2xl font-bold mb-6">Our Services</h2>
+                    <div class="space-y-4">
+                        <button data-page="edu-programs-page" class="nav-button w-full text-left p-4 bg-gray-100 hover:bg-gray-200 rounded-lg transition">
+                            <h3 class="text-lg font-semibold">Educational Programs</h3>
+                            <p class="text-sm text-gray-600">Workshops, seminars, and courses to boost your skills.</p>
+                        </button>
+                        <button data-page="job-seeker-page" class="nav-button w-full text-left p-4 bg-gray-100 hover:bg-gray-200 rounded-lg transition">
+                            <h3 class="text-lg font-semibold">Job Seeker Assistance</h3>
+                            <p class="text-sm text-gray-600">Resume writing, interview practice, and negotiation skills.</p>
+                        </button>
+                        <button data-page="career-resources-page" class="nav-button w-full text-left p-4 bg-gray-100 hover:bg-gray-200 rounded-lg transition">
+                            <h3 class="text-lg font-semibold">Career Resources</h3>
+                            <p class="text-sm text-gray-600">Access digital content, books, and partner organizations.</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Service Detail Pages -->
+            <div id="edu-programs-page" class="page p-6"></div>
+            <div id="job-seeker-page" class="page p-6"></div>
+            <div id="career-resources-page" class="page p-6"></div>
+
+            <!-- Calendar Page -->
+            <div id="calendar-page" class="page p-6"></div>
+
+        </main>
+
+        <!-- Navigation Bar -->
+        <nav class="nypl-red text-white flex justify-around p-2 border-t border-red-800">
+            <button data-page="home-page" id="nav-services" class="bottom-nav-button p-2 rounded-md">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
+                <span class="text-xs">Services</span>
+            </button>
+            <button data-page="calendar-page" id="nav-calendar" class="bottom-nav-button p-2 rounded-md">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                <span class="text-xs">Calendar</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- Event Signup Modal -->
+    <div id="event-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white p-6 rounded-lg max-w-sm w-full shadow-xl">
+            <h3 id="modal-title" class="text-lg font-bold mb-2"></h3>
+            <p id="modal-time" class="text-sm text-gray-600 mb-4"></p>
+            <p class="mb-6">Would you like to sign up for this event?</p>
+            <div class="flex justify-end space-x-2">
+                <button id="cancel-signup" class="px-4 py-2 bg-gray-200 rounded-md font-semibold">Cancel</button>
+                <button id="confirm-signup" class="px-4 py-2 nypl-red text-white rounded-md font-semibold">Sign Up</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- DOM Elements ---
+            const mainContent = document.querySelector('main');
+            const backArrow = document.getElementById('back-arrow');
+            const headerTitleContainer = document.getElementById('header-title-container');
+            const pages = document.querySelectorAll('.page');
+            const bottomNavButtons = document.querySelectorAll('.bottom-nav-button');
+            
+            const authSection = document.getElementById('auth-section');
+            const mainMenuSection = document.getElementById('main-menu-section');
+            
+            const showRegisterBtn = document.getElementById('show-register-btn');
+            const showLoginBtn = document.getElementById('show-login-btn');
+
+            const registrationForm = document.getElementById('registration-form');
+            const loginForm = document.getElementById('login-form');
+            const registrationFormContainer = document.getElementById('registration-form-container');
+            const loginFormContainer = document.getElementById('login-form-container');
+
+            const verificationMessage = document.getElementById('verification-message');
+            const loginErrorMessage = document.getElementById('login-error-message');
+            const confirmationMessageBar = document.getElementById('confirmation-message-bar');
+            
+            const userInfo = document.getElementById('user-info');
+            const usernameDisplay = document.getElementById('username-display');
+            const logoutButton = document.getElementById('logout-button');
+
+            // --- Page Templates ---
+            const servicePageTemplate = (title, description, items) => `
+                <h2 class="text-2xl font-bold mb-4">${title}</h2>
+                <p class="text-gray-700 mb-6">${description}</p>
+                <div class="space-y-3">
+                    ${items.map(item => `
+                        <div class="p-4 border rounded-lg shadow-sm bg-white">
+                            <h3 class="font-semibold">${item.title}</h3>
+                            <p class="text-sm text-gray-600">${item.desc}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            const calendarTemplate = `
+                <div id="calendar-container" class="w-full">
+                    <div class="flex items-center justify-between mb-4">
+                        <button id="prev-month" class="px-3 py-1 nypl-red text-white rounded-md font-bold">&lt;</button>
+                        <h2 id="month-year" class="text-xl font-bold"></h2>
+                        <button id="next-month" class="px-3 py-1 nypl-red text-white rounded-md font-bold">&gt;</button>
+                    </div>
+                    <div id="calendar-grid" class="grid grid-cols-7 gap-1 text-center"></div>
+                </div>
+            `;
+
+            // --- Page Content ---
+            const pageContent = {
+                'edu-programs-page': {
+                    title: 'Educational Programs',
+                    description: 'We offer a wide range of workshops, seminars, and multi-session courses to help you gain new skills and advance your career. All programs are free and led by experienced instructors.',
+                    items: [
+                        { title: 'Tech Connect: Introduction to Python', desc: 'A 10-week course covering the fundamentals of Python programming. No prior experience required.' },
+                        { title: 'Project Management Essentials', desc: 'Learn the basics of project management in this weekend workshop.' }
+                    ]
+                },
+                'job-seeker-page': {
+                    title: 'Job Seeker Assistance',
+                    description: 'Get personalized help with every aspect of your job search. Our career coaches are here to support you.',
+                    items: [
+                        { title: 'One-on-One Resume Review', desc: 'Schedule a 30-minute session with a career coach to perfect your resume.' },
+                        { title: 'Mock Interview Practice', desc: 'Practice your interview skills and receive constructive feedback.' }
+                    ]
+                },
+                'career-resources-page': {
+                    title: 'Career Resources',
+                    description: 'Explore our curated collection of digital and physical resources to aid your career journey.',
+                    items: [
+                        { title: 'LinkedIn Learning', desc: 'Free access to thousands of expert-led courses with your library card.' },
+                        { title: 'Reference USA', desc: 'A premier source of business and residential information for job seekers.' }
+                    ]
+                }
+            };
+            
+            // --- State ---
+            let currentDate = new Date(2025, 7, 1); // August 2025
+            const events = {
+                '8-5-2025': [{ title: 'Resume Workshop', time: '2:00 PM' }],
+                '8-12-2025': [{ title: 'Interview Skills', time: '11:00 AM' }],
+                '8-20-2025': [{ title: 'Tech Connect', time: '6:00 PM' }, { title: 'Job Fair', time: '10:00 AM' }],
+                '8-26-2025': [{ title: 'Negotiation Seminar', time: '4:00 PM' }]
+            };
+
+            let pageHistory = ['home-page'];
+
+            // --- Functions ---
+            function showPage(pageId, isBack = false) {
+                if (!isBack && pageHistory[pageHistory.length - 1] !== pageId) {
+                    pageHistory.push(pageId);
+                }
+
+                pages.forEach(page => page.classList.toggle('active', page.id === pageId));
+                
+                const onHomePage = pageId === 'home-page';
+                backArrow.classList.toggle('hidden', onHomePage);
+                headerTitleContainer.classList.toggle('justify-center', onHomePage);
+                headerTitleContainer.classList.toggle('w-full', onHomePage);
+                
+                const pageElement = document.getElementById(pageId);
+                if (pageContent[pageId] && !pageElement.innerHTML.includes('font-bold')) {
+                    pageElement.innerHTML = servicePageTemplate(pageContent[pageId].title, pageContent[pageId].description, pageContent[pageId].items);
+                } else if (pageId === 'calendar-page' && !pageElement.innerHTML.includes('calendar-container')) {
+                    pageElement.innerHTML = calendarTemplate;
+                    renderCalendar();
+                }
+                
+                mainContent.querySelectorAll('.nav-button').forEach(btn => btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    showPage(btn.dataset.page);
+                }));
+            }
+
+            function goBack() {
+                if (pageHistory.length > 1) {
+                    pageHistory.pop();
+                    const previousPage = pageHistory[pageHistory.length - 1];
+                    showPage(previousPage, true);
+                }
+            }
+
+            function updateAuthUI() {
+                const isLoggedIn = sessionStorage.getItem('userLoggedIn');
+                const username = sessionStorage.getItem('username');
+
+                if (isLoggedIn) {
+                    userInfo.classList.remove('hidden');
+                    usernameDisplay.textContent = `Hi, ${username}!`;
+                    authSection.style.display = 'none';
+                    mainMenuSection.classList.remove('hidden');
+                    bottomNavButtons.forEach(btn => btn.disabled = false);
+                } else {
+                    userInfo.classList.add('hidden');
+                    authSection.style.display = 'block';
+                    mainMenuSection.classList.add('hidden');
+                    bottomNavButtons.forEach(btn => btn.disabled = true);
+                }
+            }
+
+            function toggleAuthForm(showRegister) {
+                showRegisterBtn.classList.toggle('active', showRegister);
+                showLoginBtn.classList.toggle('active', !showRegister);
+                registrationFormContainer.classList.toggle('hidden', !showRegister);
+                loginFormContainer.classList.toggle('hidden', showRegister);
+            }
+
+            function renderCalendar() {
+                const calendarGridEl = document.getElementById('calendar-grid');
+                if (!calendarGridEl) return;
+                
+                const year = currentDate.getFullYear();
+                const month = currentDate.getMonth();
+                document.getElementById('month-year').textContent = `${currentDate.toLocaleString('default', { month: 'long' })} ${year}`;
+                calendarGridEl.innerHTML = '';
+
+                const days = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+                days.forEach(day => {
+                    const dayEl = document.createElement('div');
+                    dayEl.className = 'font-bold text-sm text-gray-600';
+                    dayEl.textContent = day;
+                    calendarGridEl.appendChild(dayEl);
+                });
+
+                const firstDayOfMonth = new Date(year, month, 1).getDay();
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+                for (let i = 0; i < firstDayOfMonth; i++) calendarGridEl.appendChild(document.createElement('div'));
+
+                for (let i = 1; i <= daysInMonth; i++) {
+                    const dayCell = document.createElement('div');
+                    dayCell.className = 'p-1 border rounded-md h-24 flex flex-col hover:bg-gray-50 transition';
+                    dayCell.innerHTML = `<span class="self-start">${i}</span>`;
+                    
+                    const eventKey = `${month + 1}-${i}-${year}`;
+                    if (events[eventKey]) {
+                        const eventsContainer = document.createElement('div');
+                        eventsContainer.className = 'text-xs text-left overflow-y-auto flex-grow';
+                        events[eventKey].forEach(event => {
+                            const eventEl = document.createElement('div');
+                            eventEl.className = 'bg-red-100 nypl-red-text p-1 rounded mt-1 cursor-pointer hover:bg-red-200';
+                            eventEl.textContent = event.title;
+                            eventEl.addEventListener('click', (e) => { e.stopPropagation(); openEventModal(event); });
+                            eventsContainer.appendChild(eventEl);
+                        });
+                        dayCell.appendChild(eventsContainer);
+                    }
+                    calendarGridEl.appendChild(dayCell);
+                }
+                addCalendarNavListeners();
+            }
+            
+            function addCalendarNavListeners() {
+                document.getElementById('prev-month').addEventListener('click', () => {
+                    currentDate.setMonth(currentDate.getMonth() - 1);
+                    renderCalendar();
+                });
+                document.getElementById('next-month').addEventListener('click', () => {
+                    currentDate.setMonth(currentDate.getMonth() + 1);
+                    renderCalendar();
+                });
+            }
+            
+            function openEventModal(event) {
+                document.getElementById('modal-title').textContent = event.title;
+                document.getElementById('modal-time').textContent = `Time: ${event.time}`;
+                document.getElementById('event-modal').classList.remove('hidden');
+            }
+            
+            function showConfirmationMessage(message) {
+                confirmationMessageBar.textContent = message;
+                confirmationMessageBar.classList.remove('hidden', 'fade-out');
+                confirmationMessageBar.classList.add('fade-in');
+                setTimeout(() => {
+                    confirmationMessageBar.classList.remove('fade-in');
+                    confirmationMessageBar.classList.add('fade-out');
+                    setTimeout(() => confirmationMessageBar.classList.add('hidden'), 500);
+                }, 3000);
+            }
+
+            // --- Event Listeners ---
+            backArrow.addEventListener('click', goBack);
+
+            showRegisterBtn.addEventListener('click', () => toggleAuthForm(true));
+            showLoginBtn.addEventListener('click', () => toggleAuthForm(false));
+
+            registrationForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const username = document.getElementById('reg-username').value;
+                verificationMessage.textContent = `Verification email sent. Logging you in...`;
+                verificationMessage.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    sessionStorage.setItem('userLoggedIn', 'true');
+                    sessionStorage.setItem('username', username);
+                    updateAuthUI();
+                    verificationMessage.classList.add('hidden');
+                }, 2000);
+            });
+
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const username = document.getElementById('login-username').value;
+                loginErrorMessage.classList.add('hidden');
+                setTimeout(() => {
+                    sessionStorage.setItem('userLoggedIn', 'true');
+                    sessionStorage.setItem('username', username);
+                    updateAuthUI();
+                }, 1000);
+            });
+
+            logoutButton.addEventListener('click', () => {
+                sessionStorage.clear();
+                registrationForm.reset();
+                loginForm.reset();
+                updateAuthUI();
+                showPage('home-page');
+                pageHistory = ['home-page']; // Reset history
+            });
+            
+            bottomNavButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                     if (!button.disabled) {
+                        showPage(button.dataset.page);
+                        // Reset history when using bottom nav as it's a primary navigation action
+                        pageHistory = ['home-page'];
+                        if (button.dataset.page !== 'home-page') {
+                            pageHistory.push(button.dataset.page);
+                        }
+                     }
+                });
+            });
+
+            document.getElementById('cancel-signup').addEventListener('click', () => document.getElementById('event-modal').classList.add('hidden'));
+            document.getElementById('confirm-signup').addEventListener('click', () => {
+                document.getElementById('event-modal').classList.add('hidden');
+                showConfirmationMessage('Confirmation email was sent.');
+            });
+
+            // --- Initial Setup ---
+            updateAuthUI();
+            showPage('home-page');
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
